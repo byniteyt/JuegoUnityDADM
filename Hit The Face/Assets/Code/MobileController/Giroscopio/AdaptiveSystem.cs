@@ -10,7 +10,9 @@ public class AdaptiveSystem : RotationSystem
     float basePitch = 0f;
 
     float actualYaw = 0f;
-    float actualPitch = 0f; 
+    float actualPitch = 0f;
+
+    float change;
 
     public AdaptiveSystem(GameObject gameObject, float sensitivity, float smoothSpeed)
     {
@@ -31,6 +33,7 @@ public class AdaptiveSystem : RotationSystem
         //Input.location.Start();
 
         Input.gyro.enabled = false;
+        change = Input.compass.trueHeading;
     }
 
     public override void Update()
@@ -42,7 +45,7 @@ public class AdaptiveSystem : RotationSystem
         float targetPitch = actualPitch - basePitch;
 
         // Orientación horizontal mediante brújula
-        actualYaw = Input.compass.trueHeading;
+        actualYaw = Input.compass.trueHeading - change;
         float targetYaw = actualYaw - baseYaw;
 
         pitch = Mathf.Lerp(
