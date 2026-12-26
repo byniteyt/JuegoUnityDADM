@@ -7,29 +7,48 @@ using UnityEngine.UI;
 public class EnemyGenerator : MonoBehaviour
 {
     int index = 0;
-    int delayTime = 2;
+    [SerializeField] int delayTime = 2;
 
     private void Awake()
     {
-        Addressables.LoadAssetAsync<RawImage>("Clippy");
+        //Addressables.LoadAssetAsync<RawImage>("Clippy");
     }
 
     void Start()
     {
         StartCoroutine(GenerateEnemies());
     }
-    IEnumerator GenerateEnemies()
+    private IEnumerator GenerateEnemies()
     {
         while (true)
         {
             yield return new WaitForSeconds(delayTime);
-            Addressables.InstantiateAsync("Clippy", transform.position, Quaternion.identity);
-            //transform.GetChild(index).gameObject.SetActive(true);
-            index++;
-            while (index >= transform.childCount)
+
+            /*Vector3 randomPosition = new Vector3(
+                 Random.Range(-500f, 500f),
+                 Random.Range(-300f, 300f),
+                 Random.Range(-300f, 300f)
+             );*/
+
+            Vector3 randomPosition = new Vector3(
+                Random.Range(-5f, 5f),
+                Random.Range(-3f, 3f),
+                Random.Range(0f, 10f)
+            ); 
+
+            Addressables.InstantiateAsync(
+                "Clippy"
+            ).Completed += handle =>
             {
-                yield return new WaitForEndOfFrame();
-            }
+                if (handle.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
+                {
+                    Transform rect = handle.Result.GetComponent<Transform>();
+
+                    //rect.anchoredPosition = randomPosition;
+                    rect.position = randomPosition;
+                    rect.localScale = Vector3.one;
+                }
+            };
         }
     }
     // Update is called once per frame
