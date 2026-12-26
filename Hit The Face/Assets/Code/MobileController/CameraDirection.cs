@@ -7,9 +7,9 @@ public class CameraDirection : MonoBehaviour
     {
         //Esto lo he puesto así para que funcione con la ventana de pausa
         //Habría que cambiarlo creo
-        rotMode = new AdaptiveSystem(gameObject, 3f, 5f);
-        rotMode.Start();
-        /*
+        //rotMode = new AdaptiveSystem(gameObject, 3f, 5f);
+        //rotMode.Start();
+        
         if (SystemInfo.supportsGyroscope)
         {
             Debug.Log("Giroscopio disponible");
@@ -21,7 +21,7 @@ public class CameraDirection : MonoBehaviour
             rotMode = new AdaptiveSystem(gameObject, 3f, 5f);
         }
         rotMode.Start();
-        */
+        /**/
     }
 
     private void Update()
