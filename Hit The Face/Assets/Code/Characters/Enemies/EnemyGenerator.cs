@@ -1,21 +1,30 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class EnemyGenerator : MonoBehaviour
 {
     int index = 0;
     int delayTime = 2;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private void Awake()
+    {
+        Addressables.LoadAssetAsync<RawImage>("Clippy");
+    }
+
     void Start()
     {
-        
+        StartCoroutine(GenerateEnemies());
     }
     IEnumerator GenerateEnemies()
     {
         while (true)
         {
             yield return new WaitForSeconds(delayTime);
-            transform.GetChild(index).gameObject.SetActive(true);
+            Addressables.InstantiateAsync("Clippy", transform.position, Quaternion.identity);
+            //transform.GetChild(index).gameObject.SetActive(true);
             index++;
             while (index >= transform.childCount)
             {

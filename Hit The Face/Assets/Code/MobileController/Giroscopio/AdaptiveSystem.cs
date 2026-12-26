@@ -12,7 +12,6 @@ public class AdaptiveSystem : RotationSystem
     float actualYaw = 0f;
     float actualPitch = 0f;
 
-    float change;
 
     public AdaptiveSystem(GameObject gameObject, float sensitivity, float smoothSpeed)
     {
