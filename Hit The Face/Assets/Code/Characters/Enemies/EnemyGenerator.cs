@@ -32,7 +32,7 @@ public class EnemyGenerator : MonoBehaviour
              );*/
 
             Vector3 randomPosition = new Vector3(
-                Random.Range(-5f, 5f),
+                Random.Range(-6f, 6f),
                 Random.Range(-3f, 3f),
                 Random.Range(0f, 10f)
             ); 

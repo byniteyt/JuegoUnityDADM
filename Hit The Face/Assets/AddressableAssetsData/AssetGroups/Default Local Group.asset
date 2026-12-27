@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: cb87e3d98e72ec946afc7fb3276887a1
   m_SerializeEntries:
+  - m_GUID: 1bc4e8cc171811945a4836fb2858583e
+    m_Address: EnemyBullet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4e38ca82819b8904e981ea3567a3c2df
     m_Address: PlayerShot
     m_ReadOnly: 0
