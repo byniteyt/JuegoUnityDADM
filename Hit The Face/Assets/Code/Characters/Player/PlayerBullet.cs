@@ -28,14 +28,4 @@ public class PlayerBullet : MonoBehaviour
             Destroy(this.gameObject);
         }
     }
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Enemy"))
-        {
-            // Implement logic for when the bullet hits an enemy
-            Debug.Log("Bullet hit an enemy!");
-            Destroy(collision.gameObject); // Destroy the enemy on impact
-            Destroy(this.gameObject);
-        }
-    }
 }
