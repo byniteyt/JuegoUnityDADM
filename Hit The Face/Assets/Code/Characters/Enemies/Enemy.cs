@@ -7,9 +7,9 @@ public class Enemy : Character
     [SerializeField] protected float delayAttack;
 
     [Header("Movement")]
-    [SerializeField] float moveRadius = 5f;
-    [SerializeField] float moveInterval = 3f;
-    [SerializeField] float moveSpeed = 2f;
+    [SerializeField] protected float moveRadius = 5f;
+    [SerializeField] protected float moveInterval = 3f;
+    [SerializeField] protected float moveSpeed = 2f;
 
     Player target;
     Vector3 moveTarget;

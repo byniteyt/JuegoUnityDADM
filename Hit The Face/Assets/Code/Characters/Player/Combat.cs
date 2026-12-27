@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 public class Combat : MonoBehaviour
 {
@@ -17,5 +19,15 @@ public class Combat : MonoBehaviour
     {
         // Implement attack logic here
         Debug.Log("Player attacks!");
+        Addressables.InstantiateAsync(
+                "PlayerShot"
+            ).Completed += handle =>
+            {
+                if (handle.Status == AsyncOperationStatus.Succeeded)
+                {
+                    handle.Result.GetComponent<PlayerBullet>().SetDirection(transform.forward);
+                    Debug.Log("Player shot instantiated successfully!");
+                }
+            };
     }
 }
