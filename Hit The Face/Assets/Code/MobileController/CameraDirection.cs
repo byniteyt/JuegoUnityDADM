@@ -36,4 +36,9 @@ public class CameraDirection : MonoBehaviour
     {
         rotMode.ResetValues();
     }
+
+    public void SetSensitivity(float value)
+    {
+        rotMode.SetSensitivity(value);
+    }
 }

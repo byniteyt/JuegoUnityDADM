@@ -24,8 +24,14 @@ public class GyroSystem : RotationSystem
     {
         rot = gyro.attitude;
         Quaternion offset = Quaternion.Inverse(initialRotation);
+        Quaternion targetRotation = offset * rot;
 
-        gameObject.transform.localRotation = offset * rot;
+        targetRotation.ToAngleAxis(out float angle, out Vector3 axis);
+
+        angle *= sensitivity;
+
+        gameObject.transform.localRotation = Quaternion.AngleAxis(angle, axis);
+        //gameObject.transform.localRotation = offset * rot;
         //gameObject.transform.localRotation = 
         //  new Quaternion(rot.x, rot.y - change, -rot.z, -rot.w);
     }

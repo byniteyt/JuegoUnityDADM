@@ -12,6 +12,11 @@ public class GeneralButtons : MonoBehaviour
         #endif
         Application.Quit();
     }
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
     public void OpenURL(string url)
     {
         Application.OpenURL(url);
@@ -31,7 +36,7 @@ public class GeneralButtons : MonoBehaviour
     }
     public void Settings()
     {
-        Instantiate(Resources.Load<GameObject>("Prefabs/UI/Settings/GlobalSettings"), this.transform);
+        
         //SceneManager.LoadScene("Settings");
     }
     public void Credits()

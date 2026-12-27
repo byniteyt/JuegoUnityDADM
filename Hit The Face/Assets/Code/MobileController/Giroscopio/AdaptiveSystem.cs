@@ -3,8 +3,8 @@ using UnityEngine.UIElements;
 
 public class AdaptiveSystem : RotationSystem
 {
-    private float yaw = 0.5f;
-    private float pitch = 0.5f;
+    private float yaw;
+    private float pitch;
 
     float baseYaw = 0f;
     float basePitch = 0f;
@@ -49,13 +49,13 @@ public class AdaptiveSystem : RotationSystem
 
         pitch = Mathf.Lerp(
             pitch,
-            targetPitch,
+            targetPitch*sensitivity,
             Time.deltaTime * smoothSpeed
         );
 
         yaw = Mathf.LerpAngle(
             yaw,
-            targetYaw,
+            targetYaw*sensitivity,
             Time.deltaTime * smoothSpeed
         );
 
