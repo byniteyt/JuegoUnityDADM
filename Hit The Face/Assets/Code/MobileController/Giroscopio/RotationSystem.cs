@@ -11,4 +11,9 @@ public abstract class RotationSystem
     public abstract void Start();
     public abstract void Update();
     public abstract void ResetValues();
+    public void SetSensitivity(float value)
+    {
+        sensitivity = value;
+        Debug.Log("Sensitivity set to: " + sensitivity);
+    }
 }
