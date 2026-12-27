@@ -13,7 +13,7 @@ public class CameraDirection : MonoBehaviour
         if (SystemInfo.supportsGyroscope)
         {
             Debug.Log("Giroscopio disponible");
-            rotMode = new GyroSystem();
+            rotMode = new GyroSystem(gameObject);
         }
         else
         {

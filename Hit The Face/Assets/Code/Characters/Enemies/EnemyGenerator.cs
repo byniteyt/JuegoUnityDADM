@@ -8,6 +8,7 @@ public class EnemyGenerator : MonoBehaviour
 {
     int index = 0;
     [SerializeField] int delayTime = 2;
+    int enemyMax = 10;
 
     private void Awake()
     {
@@ -20,7 +21,7 @@ public class EnemyGenerator : MonoBehaviour
     }
     private IEnumerator GenerateEnemies()
     {
-        while (true)
+        while (index<=enemyMax)
         {
             yield return new WaitForSeconds(delayTime);
 
@@ -49,6 +50,7 @@ public class EnemyGenerator : MonoBehaviour
                     rect.localScale = Vector3.one;
                 }
             };
+            index++;
         }
     }
     // Update is called once per frame
