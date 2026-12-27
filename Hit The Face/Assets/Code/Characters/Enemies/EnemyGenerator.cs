@@ -17,6 +17,7 @@ public class EnemyGenerator : MonoBehaviour
 
     void Start()
     {
+        enemyMax = 10;
         StartCoroutine(GenerateEnemies());
     }
     private IEnumerator GenerateEnemies()

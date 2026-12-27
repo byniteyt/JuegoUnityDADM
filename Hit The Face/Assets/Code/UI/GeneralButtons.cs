@@ -23,7 +23,9 @@ public class GeneralButtons : MonoBehaviour
     }
     public void StartGame()
     {
+        Time.timeScale = 1;
         SceneManager.LoadScene("GameScene");
+
     }
     public void ReturnToMainMenu()
     {
