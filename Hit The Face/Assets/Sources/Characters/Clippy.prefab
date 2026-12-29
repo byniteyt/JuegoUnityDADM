@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3515327600997506773}
   - component: {fileID: 5255962208357277105}
   - component: {fileID: -164212788086756085}
+  - component: {fileID: 8918761447835487862}
   m_Layer: 0
   m_Name: Clippy
   m_TagString: Enemy
@@ -149,3 +150,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 693d7583cd8f577468b726b85925fb12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+--- !u!114 &8918761447835487862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4144079211779579721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aad90ca153de54e409224c1aa9f4709e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraTracking
