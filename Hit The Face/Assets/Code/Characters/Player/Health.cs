@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Health : MonoBehaviour
@@ -15,19 +14,11 @@ public class Health : MonoBehaviour
     }
     public void Update()
     {
-        if (vidaActual <= 0)
-        {
-            SceneManager.LoadScene(3);
-        }
         health.fillAmount = vidaActual / vidaMax;
     }
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("EnemyBullet"))
-        {
-            Debug.Log("Player lose health!");
-            vidaActual -= 10.0f;
-        }
-        
+        Debug.Log("Player lose healt!");
+        vidaActual -= 10.0f;
     }
 }
