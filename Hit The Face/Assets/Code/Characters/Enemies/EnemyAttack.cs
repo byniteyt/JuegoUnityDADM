@@ -6,9 +6,12 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 public class EnemyAttack : MonoBehaviour
 {
     private int delayAttack;
+
+    private Animator animator;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        animator = GetComponent<Animator>();
         StartCoroutine(Attack());
     }
 
@@ -18,6 +21,9 @@ public class EnemyAttack : MonoBehaviour
         {
             delayAttack = Random.Range(3, 8);
             yield return new WaitForSeconds(delayAttack);
+            animator.SetBool("isAttacking", true);
+            yield return new WaitForSeconds(1.0f);
+
             Debug.Log("Enemy attacks!");
             Addressables.InstantiateAsync(
                 "EnemyBullet",
@@ -31,6 +37,7 @@ public class EnemyAttack : MonoBehaviour
                         Debug.Log("Enemy shot instantiated successfully!");
                     }
                 };
+            animator.SetBool("isAttacking", false);
         }
     }
 }
