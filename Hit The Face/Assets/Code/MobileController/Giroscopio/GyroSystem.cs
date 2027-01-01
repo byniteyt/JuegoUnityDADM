@@ -28,7 +28,7 @@ public class GyroSystem : RotationSystem
 
         targetRotation.ToAngleAxis(out float angle, out Vector3 axis);
 
-        angle *= sensitivity;
+        angle *= -sensitivity;
 
         gameObject.transform.localRotation = Quaternion.AngleAxis(angle, axis);
         //gameObject.transform.localRotation = offset * rot;
