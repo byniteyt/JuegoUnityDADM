@@ -9,19 +9,19 @@ EditorUserSettings:
       value: 005355535c57080c5d5c0870137b0744424e1a2f7b7a74357a2d1f67b5b4613d
       flags: 0
     RecentlyUsedSceneGuid-1:
-      value: 070056035303510e0b0f5e2648205a4413161e2b7a2b24667d714b61e3e4313a
-      flags: 0
-    RecentlyUsedSceneGuid-2:
-      value: 0006050400515e0e0c08082048205d4414151c2e2f2d7267292c4b66e0e1606b
-      flags: 0
-    RecentlyUsedSceneGuid-3:
       value: 0207040757065b0f0f5d5b2740705944404f4a2f2f2923617a2d4431e3e4363e
       flags: 0
+    RecentlyUsedSceneGuid-2:
+      value: 070056035303510e0b0f5e2648205a4413161e2b7a2b24667d714b61e3e4313a
+      flags: 0
+    RecentlyUsedSceneGuid-3:
+      value: 5a08575f5207595a0f5d59741173094444164f7d7d2a23317c7a4465bbe1646d
+      flags: 0
     RecentlyUsedSceneGuid-4:
-      value: 5602005155545b0a085d5b764477594446151d737e2d253429781e63bae53261
+      value: 0006050400515e0e0c08082048205d4414151c2e2f2d7267292c4b66e0e1606b
       flags: 0
     RecentlyUsedSceneGuid-5:
-      value: 5a08575f5207595a0f5d59741173094444164f7d7d2a23317c7a4465bbe1646d
+      value: 5602005155545b0a085d5b764477594446151d737e2d253429781e63bae53261
       flags: 0
     UnityRemoteDevice:
       value: 225f4d46245b0d4902070862342649191512
