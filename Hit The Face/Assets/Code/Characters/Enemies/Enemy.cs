@@ -15,12 +15,18 @@ public class Enemy : Character
     Vector3 moveTarget;
     bool isMoving = false;
 
+    private Animator animator;
+    private bool isDead = false;
+
     void Start()
     {
+        animator = GetComponentInChildren<Animator>();
         target = Player.Instance;
 
         StartCoroutine(Attack());
         StartCoroutine(RandomMovement());
+
+        
     }
 
     IEnumerator Attack()
@@ -53,8 +59,27 @@ public class Enemy : Character
         }
     }
 
+    protected override void Die()
+    {
+        if (isDead) return;
+
+        isDead = true;
+
+        StopAllCoroutines();
+
+        Debug.Log("EL ENEMIGO HA MUERTO");
+
+        animator.SetTrigger("Die");
+    }
+
+    public void DestroyEnemy()
+    {
+        Destroy(gameObject);
+    }
+
     void Update()
     {
+        if (isDead) return;
         // Mirar al jugador
         if (target != null)
         {

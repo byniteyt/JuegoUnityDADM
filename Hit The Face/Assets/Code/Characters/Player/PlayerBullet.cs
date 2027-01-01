@@ -24,8 +24,13 @@ public class PlayerBullet : MonoBehaviour
         {
             // Implement logic for when the bullet hits an enemy
             Debug.Log("Bullet hit an enemy!");
-            Destroy(other.gameObject); // Destroy the enemy on impact
-            Destroy(this.gameObject);
+            Character character = other.GetComponentInParent<Character>();
+            if (character != null)
+            {
+                character.TakeDamage(100);
+            }
+
+            Destroy(gameObject);
         }
     }
 }
